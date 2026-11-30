@@ -106,6 +106,9 @@ const desc = description || t("meta.description");
     {langRedirect && (
     <script is:inline>
       (function () {
+        // Los buscadores renderizan con el navegador en inglés: sin esta salida, Googlebot
+        // termina en /en/ (noindex) y nunca indexa las páginas en español.
+        if (/bot|crawl|spider|slurp|lighthouse|bingpreview|facebookexternalhit|embedly|preview/i.test(navigator.userAgent)) return;
         if (document.cookie.indexOf("lang_pref=") !== -1) return;
         var isEnglish =
           (navigator.language || navigator.userLanguage || "").substring(0, 2) === "en";
