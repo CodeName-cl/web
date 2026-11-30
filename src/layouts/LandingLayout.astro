@@ -87,6 +87,17 @@ const hasChat = Boolean(chat?.workspace && chat?.space);
           utm = {};
           KEYS.forEach(function (k) { if (params.get(k)) utm[k] = params.get(k); });
           try { sessionStorage.setItem("landing_utm", JSON.stringify(utm)); } catch (e) {}
+        } else if (!Object.keys(utm).length) {
+          // Sin UTMs en la URL (los anuncios no las traen): se deduce el origen de fbclid
+          // (clic en un anuncio o publicación de Meta) o del referrer.
+          var ref = "";
+          try { ref = new URL(document.referrer).hostname; } catch (e) {}
+          if (params.get("fbclid")) utm = { utm_source: /instagram/.test(ref) ? "instagram" : "meta", utm_medium: "paid_social" };
+          else if (/(^|\.)(instagram|facebook)\.com$/.test(ref)) utm = { utm_source: ref.replace(/^(www|m|l|lm)\./, "").split(".")[0], utm_medium: "social" };
+          if (Object.keys(utm).length) {
+            utm.utm_term = "inferido";
+            try { sessionStorage.setItem("landing_utm", JSON.stringify(utm)); } catch (e) {}
+          }
         }
         window.landingUtm = utm;
         window.dataLayer = window.dataLayer || [];
