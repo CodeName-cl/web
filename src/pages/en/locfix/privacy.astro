@@ -1,0 +1,148 @@
+---
+// English version of locfix/privacidad.astro. Keep both in step.
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const updatedAt = "December 16, 2026";
+---
+
+<BaseLayout
+  title="LocFix AI Privacy Policy | Codename"
+  lang="en"
+  description="What data LocFix AI, Codename's Shopify app for checkout address validation, processes, why, and how long it is kept."
+  canonicalUrl="https://codename.cl/en/locfix/privacy"
+  alternateEs="https://codename.cl/locfix/privacidad"
+  alternateEn="https://codename.cl/en/locfix/privacy"
+  langRedirect={false}
+>
+  <section id="breadcrumb">
+    <nav aria-label="breadcrumb">
+      <ol>
+        <li><a href="/en/blog/">Home</a></li>
+        <li>LocFix AI Privacy Policy</li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="article" class="article-container">
+    <div class="article-content">
+      <h1>LocFix AI Privacy Policy</h1>
+      <p><a href="/locfix/privacidad/" hreflang="es" lang="es">Leer esta política en español</a></p>
+      <p>
+        LocFix AI is a Shopify app that validates, corrects and suggests shipping addresses at checkout. This
+        policy explains what data it processes, why, who it is shared with and how long it is kept.
+      </p>
+
+      <h2>1. Who we are</h2>
+      <p>
+        LocFix AI is a product of Code Name Tec. SpA (Codename), Chilean tax ID 77.568.014-8, located at Santa
+        Laura, parcela 29, lote C, Futrono, Chile. For any question, write to
+        <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>.
+      </p>
+      <p>
+        We process buyers' data on behalf of the store that installed LocFix, which is the controller of that
+        data. Codename is the controller of the store's own data.
+      </p>
+
+      <h2>2. Buyers' data</h2>
+      <p>When a buyer enters an address at checkout, LocFix receives:</p>
+      <ul>
+        <li>The shipping address: street and number, apartment or other details, district or city, region and country.</li>
+        <li>The text typed to search for the address, and the suggestion chosen.</li>
+        <li>Technical connection data: IP address, browser type, date and time.</li>
+        <li>If validation fails, the type of error.</li>
+      </ul>
+      <p>
+        LocFix does not request or use the buyer's name, email, phone number or payment details. If the buyer
+        types any of them into the address, we receive it as part of that text.
+      </p>
+
+      <h2>3. Store data</h2>
+      <ul>
+        <li>Store name and domain, country, contact email and owner's name, which we get from Shopify.</li>
+        <li>The plan and its payment status. Shopify handles all charges: we never see card details.</li>
+        <li>The credentials Shopify gives the app to work in the store.</li>
+        <li>
+          LocFix settings. If the store uses its own Google Maps key, we receive it encrypted with each request.
+          Our statistics only keep its last 4 characters and a fingerprint that cannot be turned back into the key.
+        </li>
+        <li>Usage statistics, such as how many addresses were validated and corrected.</li>
+        <li>The emails we send to the store, and whether it used the link to book a meeting.</li>
+      </ul>
+      <p>
+        On installation, LocFix asks for permission to read the store's customers and shipping settings. It does
+        not currently read or copy the customer list.
+      </p>
+
+      <h2>4. How we use the data</h2>
+      <ul>
+        <li>To validate, correct and suggest addresses and, if the store turns it on, show them on a map.</li>
+        <li>To show the store its statistics and address errors.</li>
+        <li>To detect failures, give support and improve LocFix's accuracy.</li>
+        <li>To manage the plan and send the store emails about the service. Each store can unsubscribe from them.</li>
+      </ul>
+      <p>We do not sell the data, use it for advertising or contact buyers.</p>
+
+      <h2>5. Automatic correction</h2>
+      <p>
+        LocFix may automatically correct the district or city, and ask the buyer to review the address before
+        continuing. The buyer can edit it before paying. If a correction is wrong, the store or the buyer can let
+        us know.
+      </p>
+
+      <h2>6. Who we share it with</h2>
+      <p>We use these providers, and each one receives only what it needs:</p>
+      <ul>
+        <li><strong>Shopify</strong>: the platform where the app and the checkout run.</li>
+        <li><strong>Google Cloud</strong>: hosts our servers, logs and statistics.</li>
+        <li>
+          <strong>Google Maps</strong>: receives the address text when the store uses Google suggestions or the map.
+          The map loads in the buyer's browser, so Google also receives their IP address. The
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> applies.
+        </li>
+        <li><strong>Resend</strong>: sends our emails to stores. It receives no buyer data.</li>
+        <li><strong>Discord</strong>: we use it for internal alerts about stores, such as their domain. It receives no buyer addresses.</li>
+      </ul>
+      <p>We may also disclose data when required by law or by a competent authority.</p>
+
+      <h2>7. Where it is stored</h2>
+      <p>
+        Data is processed and stored on Google Cloud in the United States. This is an international transfer from
+        the buyer's and the store's country. Data is always encrypted in transit (HTTPS).
+      </p>
+
+      <h2>8. How long we keep it</h2>
+      <ul>
+        <li><strong>Technical request logs</strong>, which include the full address and the IP address: 30 days.</li>
+        <li>
+          <strong>Request details</strong> for statistics, with the address text stripped of all numbers (house,
+          apartment and postal code): 30 days.
+        </li>
+        <li><strong>Per-store statistics</strong>, with no buyer data: no deletion date.</li>
+        <li><strong>Store credentials</strong>: until the app is uninstalled.</li>
+        <li><strong>Store contact, plan and emails</strong>: while the store uses LocFix and afterwards, until it asks us to delete them.</li>
+      </ul>
+
+      <h2>9. Rights and requests</h2>
+      <p>
+        <strong>If you bought from a store that uses LocFix</strong>, you can ask the store to access, correct or
+        delete your data. You can also write to us. Because we do not keep your name or email with the address, we
+        will need the store, the date and the address to find the record.
+      </p>
+      <p>
+        <strong>If you own a store</strong>, you can ask us to access, correct or delete your data, send you a copy,
+        or stop using it.
+      </p>
+      <p>
+        In both cases, write to <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>. We reply within 30 days.
+        You can also complain to your country's data protection authority.
+      </p>
+
+      <h2>10. Changes to this policy</h2>
+      <p>
+        If we change this policy, we will publish the new version on this page and update the date. If the change
+        affects what data we process or why, we will email stores before it takes effect.
+      </p>
+      <p><strong>Last updated:</strong> {updatedAt}.</p>
+    </div>
+  </section>
+</BaseLayout>
