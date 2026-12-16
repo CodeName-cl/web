@@ -1,0 +1,83 @@
+---
+// Linked from Ship Smart's Shopify App Store listing: do not move or rename it
+// without updating the listing. Keep it in step with en/ship-smart/privacy.astro.
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const updatedAt = "16 de diciembre de 2026";
+---
+
+<BaseLayout
+  title="Política de privacidad de Ship Smart | Codename"
+  lang="es"
+  description="Qué datos trata Ship Smart, la app de Codename para Shopify que calcula los envíos en el checkout, para qué los usa y cuánto tiempo los guarda."
+  canonicalUrl="https://codename.cl/ship-smart/privacidad"
+  alternateEs="https://codename.cl/ship-smart/privacidad"
+  alternateEn="https://codename.cl/en/ship-smart/privacy"
+  langRedirect={false}
+>
+  <section id="breadcrumb">
+    <nav aria-label="breadcrumb">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        <li>Política de privacidad de Ship Smart</li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="article" class="article-container">
+    <div class="article-content">
+      <h1>Política de privacidad de Ship Smart</h1>
+      <p><a href="/en/ship-smart/privacy/" hreflang="en" lang="en">Read this policy in English</a></p>
+      <p>Ship Smart es una app para Shopify que calcula y muestra las opciones y los costos de envío en el checkout. Esta política explica qué datos trata, para qué los usa, con quién los comparte y cuánto tiempo los guarda.</p>
+      <h2>1. Responsable</h2>
+      <p>Ship Smart es un producto de Code Name Tec. SpA (Codename), RUT 77.568.014-8, con domicilio en Santa Laura, parcela 29, lote C, Futrono, Chile. Para cualquier consulta escríbenos a <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>.</p>
+      <p>Tratamos los datos de los compradores por encargo de la tienda que instaló Ship Smart, que es la responsable de ellos. De los datos de la propia tienda, el responsable es Codename.</p>
+      <h2>2. Datos de los compradores</h2>
+      <p>Cada vez que el checkout pide los costos de envío, Shopify nos envía:</p>
+      <ul>
+        <li>La dirección de envío y, si el comprador los ingresó, su nombre, empresa y teléfono.</li>
+        <li>Los productos del carrito, con su cantidad, peso y precio.</li>
+      </ul>
+      <p>Usamos la región, la comuna y el contenido del carrito para calcular el envío. Shopify incluye el nombre, la empresa y el teléfono en la consulta, pero no los usamos para contactar al comprador. No recibimos datos de pago.</p>
+      <p>Si la tienda muestra fechas o costos de envío en el carrito, también recibimos la comuna elegida, los productos y datos técnicos de la conexión, como la dirección IP y el tipo de navegador.</p>
+      <h2>3. Datos de la tienda</h2>
+      <ul>
+        <li>El dominio de la tienda y las credenciales que Shopify entrega a la app para funcionar en ella.</li>
+        <li>La configuración de envíos: tarifas, zonas, reglas, sucursales de retiro y la clave de Envíame, si la tienda la usa.</li>
+        <li>Los productos, el inventario, las sucursales y la configuración de envíos de Shopify que la app necesita para calcular los costos.</li>
+        <li>El plan contratado. Los cobros los hace Shopify: no vemos los datos de la tarjeta.</li>
+      </ul>
+      <h2>4. Para qué usamos los datos</h2>
+      <ul>
+        <li>Calcular y mostrar las opciones, los costos y los plazos de envío.</li>
+        <li>Aplicar las tarifas y reglas que configuró la tienda.</li>
+        <li>Detectar fallas y dar soporte.</li>
+      </ul>
+      <p>No vendemos los datos, no los usamos para publicidad y no escribimos a los compradores.</p>
+      <h2>5. Con quién los compartimos</h2>
+      <p>Usamos estos proveedores, y cada uno recibe solo lo necesario:</p>
+      <ul>
+        <li><strong>Shopify</strong>: la plataforma donde funcionan la app y el checkout.</li>
+        <li><strong>Google Cloud</strong>: aloja nuestros servidores, la base de datos y los registros.</li>
+        <li><strong>Envíame</strong>: solo si la tienda lo activa. Recibe la comuna de origen, la de destino y el peso del pedido. No recibe el nombre, el teléfono ni la calle.</li>
+        <li><strong>Discord</strong>: lo usamos para avisos internos sobre las tiendas, como su dominio. No recibe datos de los compradores.</li>
+      </ul>
+      <p>También podemos entregar datos si una ley o una autoridad competente lo exige.</p>
+      <h2>6. Dónde se guardan</h2>
+      <p>Los datos se tratan y guardan en Google Cloud, en Estados Unidos. Esto implica una transferencia internacional desde el país del comprador y de la tienda. Viajan siempre cifrados (HTTPS).</p>
+      <h2>7. Cuánto tiempo los guardamos</h2>
+      <ul>
+        <li><strong>Datos del comprador</strong>: no los guardamos en nuestra base de datos. Quedan en la memoria temporal del servidor mientras se calcula el envío y hasta que el servidor se reinicia.</li>
+        <li><strong>Registros técnicos</strong>: 30 días. Incluyen las opciones de envío que respondimos y las consultas del carrito. Si la tienda usa Envíame, la descripción de la opción de envío puede contener la dirección.</li>
+        <li><strong>Configuración y credenciales de la tienda</strong>: mientras usa Ship Smart y después, hasta que pida borrarlas.</li>
+      </ul>
+      <h2>8. Derechos y solicitudes</h2>
+      <p><strong>Si compraste en una tienda que usa Ship Smart</strong>, puedes pedirle a la tienda acceder a tus datos, corregirlos o borrarlos. También puedes escribirnos: necesitaremos la tienda, la fecha y la dirección para buscar el registro.</p>
+      <p><strong>Si tienes una tienda</strong>, puedes pedirnos acceder a tus datos, corregirlos, borrarlos, recibir una copia u oponerte a su uso.</p>
+      <p>En ambos casos escribe a <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>. Respondemos dentro de 30 días. También puedes reclamar ante la autoridad de protección de datos de tu país.</p>
+      <h2>9. Cambios a esta política</h2>
+      <p>Si cambiamos esta política, publicaremos la versión nueva en esta página y actualizaremos la fecha. Si el cambio afecta qué datos tratamos o para qué los usamos, avisaremos a las tiendas antes de que entre en vigencia.</p>
+      <p><strong>Última actualización:</strong> {updatedAt}.</p>
+    </div>
+  </section>
+</BaseLayout>
