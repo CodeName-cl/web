@@ -1,0 +1,153 @@
+---
+// Linked from LocFix AI's Shopify App Store listing: do not move or rename it
+// without updating the listing. Keep it in step with en/locfix/privacy.astro.
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const updatedAt = "16 de diciembre de 2026";
+---
+
+<BaseLayout
+  title="Política de privacidad de LocFix AI | Codename"
+  description="Qué datos trata LocFix AI, la app de Codename para Shopify que valida direcciones en el checkout, para qué los usa y cuánto tiempo los guarda."
+  canonicalUrl="https://codename.cl/locfix/privacidad"
+  alternateEs="https://codename.cl/locfix/privacidad"
+  alternateEn="https://codename.cl/en/locfix/privacy"
+  langRedirect={false}
+>
+  <section id="breadcrumb">
+    <nav aria-label="breadcrumb">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/locfix/">LocFix</a></li>
+        <li>Política de privacidad</li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="article" class="article-container">
+    <div class="article-content">
+      <h1>Política de privacidad de LocFix AI</h1>
+      <p><a href="/en/locfix/privacy/" hreflang="en" lang="en">Read this policy in English</a></p>
+      <p>
+        LocFix AI es una app para Shopify que valida, corrige y sugiere direcciones de envío en el
+        checkout. Esta política explica qué datos trata, para qué los usa, con quién los comparte y cuánto
+        tiempo los guarda.
+      </p>
+
+      <h2>1. Responsable</h2>
+      <p>
+        LocFix AI es un producto de Code Name Tec. SpA (Codename), RUT 77.568.014-8, con domicilio en Santa
+        Laura, parcela 29, lote C, Futrono, Chile. Para cualquier consulta escríbenos a
+        <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>.
+      </p>
+      <p>
+        Tratamos los datos de los compradores por encargo de la tienda que instaló LocFix, que es la
+        responsable de ellos. De los datos de la propia tienda, el responsable es Codename.
+      </p>
+
+      <h2>2. Datos de los compradores</h2>
+      <p>Cuando un comprador escribe su dirección en el checkout, LocFix recibe:</p>
+      <ul>
+        <li>La dirección de envío: calle y número, departamento u otros detalles, comuna, distrito o ciudad, región y país.</li>
+        <li>El texto que escribe para buscar su dirección y la sugerencia que elige.</li>
+        <li>Datos técnicos de la conexión: dirección IP, tipo de navegador, y fecha y hora.</li>
+        <li>Si la validación falla, el tipo de error.</li>
+      </ul>
+      <p>
+        LocFix no pide ni usa el nombre, el email, el teléfono ni los datos de pago del comprador. Si el
+        comprador escribe alguno de ellos dentro de la dirección, lo recibimos como parte de ese texto.
+      </p>
+
+      <h2>3. Datos de la tienda</h2>
+      <ul>
+        <li>Nombre y dominio de la tienda, país, email de contacto y nombre del titular, que obtenemos de Shopify.</li>
+        <li>El plan contratado y su estado de pago. Los cobros los hace Shopify: no vemos los datos de la tarjeta.</li>
+        <li>Las credenciales que Shopify entrega a la app para funcionar en la tienda.</li>
+        <li>
+          La configuración de LocFix. Si la tienda usa su propia clave de Google Maps, la recibimos cifrada en
+          cada consulta. En nuestras estadísticas solo guardamos sus últimos 4 caracteres y una huella que no
+          permite reconstruirla.
+        </li>
+        <li>Estadísticas de uso, como la cantidad de direcciones validadas y corregidas.</li>
+        <li>Los emails que enviamos a la tienda, y si usó el enlace para agendar una reunión.</li>
+      </ul>
+      <p>
+        Al instalarse, LocFix pide permiso para leer los clientes y la configuración de envíos de la tienda.
+        Hoy no consulta ni copia la lista de clientes.
+      </p>
+
+      <h2>4. Para qué usamos los datos</h2>
+      <ul>
+        <li>Validar, corregir y sugerir direcciones y, si la tienda lo activa, mostrarlas en un mapa.</li>
+        <li>Mostrar a la tienda sus estadísticas y los errores de dirección.</li>
+        <li>Detectar fallas, dar soporte y mejorar la precisión de LocFix.</li>
+        <li>Administrar el plan y enviar a la tienda emails sobre el servicio. Cada tienda puede darse de baja de ellos.</li>
+      </ul>
+      <p>No vendemos los datos, no los usamos para publicidad y no escribimos a los compradores.</p>
+
+      <h2>5. Corrección automática</h2>
+      <p>
+        LocFix puede corregir automáticamente la comuna, el distrito o la ciudad, y pedir al comprador que
+        revise su dirección antes de continuar. El comprador puede editarla antes de pagar. Si una
+        corrección es incorrecta, la tienda o el comprador pueden avisarnos.
+      </p>
+
+      <h2>6. Con quién los compartimos</h2>
+      <p>Usamos estos proveedores, y cada uno recibe solo lo necesario:</p>
+      <ul>
+        <li><strong>Shopify</strong>: la plataforma donde funcionan la app y el checkout.</li>
+        <li><strong>Google Cloud</strong>: aloja nuestros servidores, registros y estadísticas.</li>
+        <li>
+          <strong>Google Maps</strong>: recibe el texto de la dirección cuando la tienda usa las sugerencias de
+          Google o el mapa. El mapa se carga en el navegador del comprador, por lo que Google también recibe su
+          dirección IP. Se aplica la
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Google</a>.
+        </li>
+        <li><strong>Resend</strong>: envía los emails a las tiendas. No recibe datos de los compradores.</li>
+        <li><strong>Discord</strong>: lo usamos para avisos internos sobre las tiendas, como su dominio. No recibe direcciones de compradores.</li>
+      </ul>
+      <p>También podemos entregar datos si una ley o una autoridad competente lo exige.</p>
+
+      <h2>7. Dónde se guardan</h2>
+      <p>
+        Los datos se tratan y guardan en Google Cloud, en Estados Unidos. Esto implica una transferencia
+        internacional desde el país del comprador y de la tienda. Viajan siempre cifrados (HTTPS).
+      </p>
+
+      <h2>8. Cuánto tiempo los guardamos</h2>
+      <ul>
+        <li><strong>Registros técnicos de las consultas</strong>, que incluyen la dirección completa y la dirección IP: 30 días.</li>
+        <li>
+          <strong>Detalle de las consultas</strong> para estadísticas, con el texto de la dirección sin números
+          (ni de casa, ni de departamento, ni código postal): 30 días.
+        </li>
+        <li><strong>Estadísticas por tienda</strong>, sin datos de compradores: sin plazo de borrado.</li>
+        <li><strong>Credenciales de la tienda</strong>: hasta que desinstala la app.</li>
+        <li><strong>Contacto, plan y emails de la tienda</strong>: mientras usa LocFix y después, hasta que pida borrarlos.</li>
+      </ul>
+
+      <h2>9. Derechos y solicitudes</h2>
+      <p>
+        <strong>Si compraste en una tienda que usa LocFix</strong>, puedes pedirle a la tienda acceder a tus datos,
+        corregirlos o borrarlos. También puedes escribirnos. Como no guardamos tu nombre ni tu email junto a la
+        dirección, necesitaremos la tienda, la fecha y la dirección para encontrar el registro.
+      </p>
+      <p>
+        <strong>Si tienes una tienda</strong>, puedes pedirnos acceder a tus datos, corregirlos, borrarlos, recibir
+        una copia u oponerte a su uso.
+      </p>
+      <p>
+        En ambos casos escribe a <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>. Respondemos dentro de
+        30 días. También puedes reclamar ante la autoridad de protección de datos de tu país.
+      </p>
+
+      <h2>10. Cambios a esta política</h2>
+      <p>
+        Si cambiamos esta política, publicaremos la versión nueva en esta página y actualizaremos la fecha. Si el
+        cambio afecta qué datos tratamos o para qué los usamos, avisaremos por email a las tiendas antes de que
+        entre en vigencia.
+      </p>
+      <p><strong>Última actualización:</strong> {updatedAt}.</p>
+    </div>
+  </section>
+</BaseLayout>
