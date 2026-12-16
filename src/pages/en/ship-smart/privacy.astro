@@ -1,0 +1,82 @@
+---
+// English version of ship-smart/privacidad.astro. Keep both in step.
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const updatedAt = "December 16, 2026";
+---
+
+<BaseLayout
+  title="Ship Smart Privacy Policy | Codename"
+  lang="en"
+  description="What data Ship Smart, Codename's Shopify app for checkout shipping rates, processes, why, and how long it is kept."
+  canonicalUrl="https://codename.cl/en/ship-smart/privacy"
+  alternateEs="https://codename.cl/ship-smart/privacidad"
+  alternateEn="https://codename.cl/en/ship-smart/privacy"
+  langRedirect={false}
+>
+  <section id="breadcrumb">
+    <nav aria-label="breadcrumb">
+      <ol>
+        <li><a href="/en/blog/">Home</a></li>
+        <li>Ship Smart Privacy Policy</li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="article" class="article-container">
+    <div class="article-content">
+      <h1>Ship Smart Privacy Policy</h1>
+      <p><a href="/ship-smart/privacidad/" hreflang="es" lang="es">Leer esta política en español</a></p>
+      <p>Ship Smart is a Shopify app that calculates and shows shipping options and costs at checkout. This policy explains what data it processes, why, who it is shared with and how long it is kept.</p>
+      <h2>1. Who we are</h2>
+      <p>Ship Smart is a product of Code Name Tec. SpA (Codename), Chilean tax ID 77.568.014-8, located at Santa Laura, parcela 29, lote C, Futrono, Chile. For any question, write to <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>.</p>
+      <p>We process buyers' data on behalf of the store that installed Ship Smart, which is the controller of that data. Codename is the controller of the store's own data.</p>
+      <h2>2. Buyers' data</h2>
+      <p>Each time the checkout requests shipping costs, Shopify sends us:</p>
+      <ul>
+        <li>The shipping address and, if the buyer entered them, their name, company and phone number.</li>
+        <li>The products in the cart, with their quantity, weight and price.</li>
+      </ul>
+      <p>We use the region, the district and the cart contents to calculate shipping. Shopify includes the name, company and phone number in the request, but we do not use them to contact the buyer. We receive no payment details.</p>
+      <p>If the store shows shipping dates or costs in the cart, we also receive the chosen district, the products and technical connection data, such as the IP address and browser type.</p>
+      <h2>3. Store data</h2>
+      <ul>
+        <li>The store's domain and the credentials Shopify gives the app to work in it.</li>
+        <li>Shipping settings: rates, zones, rules, pickup locations and the Envíame key, if the store uses it.</li>
+        <li>The products, inventory, locations and Shopify shipping settings the app needs to calculate costs.</li>
+        <li>The plan. Shopify handles all charges: we never see card details.</li>
+      </ul>
+      <h2>4. How we use the data</h2>
+      <ul>
+        <li>To calculate and show shipping options, costs and delivery times.</li>
+        <li>To apply the rates and rules set by the store.</li>
+        <li>To detect failures and give support.</li>
+      </ul>
+      <p>We do not sell the data, use it for advertising or contact buyers.</p>
+      <h2>5. Who we share it with</h2>
+      <p>We use these providers, and each one receives only what it needs:</p>
+      <ul>
+        <li><strong>Shopify</strong>: the platform where the app and the checkout run.</li>
+        <li><strong>Google Cloud</strong>: hosts our servers, database and logs.</li>
+        <li><strong>Envíame</strong>: only if the store turns it on. It receives the origin and destination districts and the order's weight. It does not receive the name, phone number or street.</li>
+        <li><strong>Discord</strong>: we use it for internal alerts about stores, such as their domain. It receives no buyer data.</li>
+      </ul>
+      <p>We may also disclose data when required by law or by a competent authority.</p>
+      <h2>6. Where it is stored</h2>
+      <p>Data is processed and stored on Google Cloud in the United States. This is an international transfer from the buyer's and the store's country. Data is always encrypted in transit (HTTPS).</p>
+      <h2>7. How long we keep it</h2>
+      <ul>
+        <li><strong>Buyers' data</strong>: we do not store it in our database. It stays in the server's temporary memory while shipping is calculated and until the server restarts.</li>
+        <li><strong>Technical logs</strong>: 30 days. They include the shipping options we returned and cart requests. If the store uses Envíame, the description of the shipping option may contain the address.</li>
+        <li><strong>Store settings and credentials</strong>: while the store uses Ship Smart and afterwards, until it asks us to delete them.</li>
+      </ul>
+      <h2>8. Rights and requests</h2>
+      <p><strong>If you bought from a store that uses Ship Smart</strong>, you can ask the store to access, correct or delete your data. You can also write to us: we will need the store, the date and the address to look for the record.</p>
+      <p><strong>If you own a store</strong>, you can ask us to access, correct or delete your data, send you a copy, or stop using it.</p>
+      <p>In both cases, write to <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>. We reply within 30 days. You can also complain to your country's data protection authority.</p>
+      <h2>9. Changes to this policy</h2>
+      <p>If we change this policy, we will publish the new version on this page and update the date. If the change affects what data we process or why, we will let stores know before it takes effect.</p>
+      <p><strong>Last updated:</strong> {updatedAt}.</p>
+    </div>
+  </section>
+</BaseLayout>
