@@ -13,6 +13,8 @@ const blog = defineCollection({
     }),
     image: z.string(),
     tags: z.array(z.string()).default([]),
+    // The entry's id in Radar, on the ones brought by `npm run radar:pull`.
+    radarId: z.string().optional(),
   }),
 });
 

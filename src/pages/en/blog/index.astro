@@ -13,6 +13,7 @@ const posts = (await getCollection("blog"))
 
 function formatDate(date: Date) {
   return date.toLocaleDateString("en-US", {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",

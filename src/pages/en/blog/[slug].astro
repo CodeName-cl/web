@@ -25,6 +25,7 @@ const { Content } = await render(post);
 const { slug } = getLocaleFromPostId(post.id);
 
 const dateFormatted = post.data.date.toLocaleDateString("en-US", {
+  timeZone: "UTC",
   year: "numeric",
   month: "long",
   day: "numeric",
