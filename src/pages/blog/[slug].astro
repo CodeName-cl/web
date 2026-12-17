@@ -9,22 +9,24 @@ const t = useTranslations(lang);
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
+  const english = new Set(posts.map((post) => post.id).filter((id) => id.startsWith("en/")));
   return posts
     .filter((post) => getLocaleFromPostId(post.id).locale === "es")
     .map((post) => {
       const { slug } = getLocaleFromPostId(post.id);
       return {
         params: { slug },
-        props: { post },
+        props: { post, hasEnglish: english.has(`en/${slug}`) },
       };
     });
 }
 
-const { post } = Astro.props;
+const { post, hasEnglish } = Astro.props;
 const { Content } = await render(post);
 const { slug } = getLocaleFromPostId(post.id);
 
 const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
+  timeZone: "UTC",
   year: "numeric",
   month: "long",
   day: "numeric",
@@ -38,6 +40,7 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
   ogImage={`https://codename.cl${post.data.image}`}
   ogType="article"
   canonicalUrl={`https://codename.cl/blog/${slug}`}
+  langRedirect={hasEnglish}
 >
   <Fragment slot="structured-data">
     <script
