@@ -1,0 +1,146 @@
+---
+// English version of radar/privacidad.astro. Keep both in step.
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const updatedAt = "December 17, 2026";
+---
+
+<BaseLayout
+  title="Radar de noticias Privacy Policy | Codename"
+  lang="en"
+  description="What data Radar de noticias, Codename's tool to find news and publish posts, processes, including Facebook, Instagram and LinkedIn data, and how to delete it."
+  canonicalUrl="https://codename.cl/en/radar/privacy"
+  alternateEs="https://codename.cl/radar/privacidad"
+  alternateEn="https://codename.cl/en/radar/privacy"
+  langRedirect={false}
+>
+  <section id="breadcrumb">
+    <nav aria-label="breadcrumb">
+      <ol>
+        <li><a href="/en/blog/">Home</a></li>
+        <li>Radar de noticias Privacy Policy</li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="article" class="article-container">
+    <div class="article-content">
+      <h1>Radar de noticias Privacy Policy</h1>
+      <p><a href="/radar/privacidad/" hreflang="es" lang="es">Leer esta política en español</a></p>
+      <p>
+        Radar de noticias (radar.codename.cl) finds news for a business, proposes the relevant ones and helps
+        its team write and publish posts on LinkedIn and Instagram. This policy explains what data it
+        processes, why, who it is shared with, how long it is kept and how to delete it.
+      </p>
+
+      <h2>1. Who we are</h2>
+      <p>
+        Radar de noticias is a product of Code Name Tec. SpA (Codename), Chilean tax ID 77.568.014-8, located
+        at Santa Laura, parcela 29, lote C, Futrono, Chile. For any question, write to
+        <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>.
+      </p>
+
+      <h2>2. Account data</h2>
+      <p>
+        You sign in to Radar with the Codename login (accounts.codename.cl), described in the
+        <a href="/privacidad/">Codename login privacy policy</a>. Radar receives your identifier, email, name
+        and, if you have one, your photo. It also stores the companies you belong to and your role in each.
+      </p>
+
+      <h2>3. Facebook and Instagram data</h2>
+      <p>
+        Only when you click “Publish to Instagram” and authorize Radar with Facebook Login for Business,
+        Radar receives and stores:
+      </p>
+      <ul>
+        <li>An access token, encrypted at rest (AES-256-GCM). It is never shown back or written to logs.</li>
+        <li>
+          The Facebook Pages you manage that have an Instagram professional account linked, with that
+          account's ID, username and profile picture URL, so you can choose where to publish.
+        </li>
+        <li>For each post you publish: its Instagram ID, its link and when and by whom it was published.</li>
+        <li>For those posts only: their views and interactions, shown on Radar's Results page.</li>
+      </ul>
+      <p>
+        Radar does not read your followers, messages, comments, other Pages' content or other users' data,
+        and it does not store your Facebook profile. Radar publishes only when a person clicks Publish, or at
+        the time a person scheduled.
+      </p>
+
+      <h2>4. LinkedIn data</h2>
+      <p>
+        When you authorize LinkedIn, Radar stores an encrypted access token, your member ID and name, and for
+        each post its ID, link and author. If an admin links a company Page, Radar stores the Pages you
+        administer (ID, name and logo).
+      </p>
+
+      <h2>5. Content data</h2>
+      <p>
+        The news Radar finds, the texts it writes, the images and videos your team makes and the company's
+        brand assets. They belong to the company that uses Radar.
+      </p>
+
+      <h2>6. How we use the data</h2>
+      <p>
+        Only to provide Radar: sign you in, show you news, write drafts, publish what you choose and show the
+        results of what was published. We do not sell data and we do not use it for advertising.
+      </p>
+
+      <h2>7. Who we share it with</h2>
+      <ul>
+        <li>Google Cloud, which hosts Radar and its data.</li>
+        <li>
+          Anthropic (Claude), which writes drafts from the news. It receives the news and the company's
+          settings, never Facebook, Instagram or LinkedIn data or tokens.
+        </li>
+        <li>Resend, which sends Radar's emails. It receives your email address and the message.</li>
+        <li>Meta and LinkedIn, which receive what you choose to publish.</li>
+      </ul>
+
+      <h2>8. Where it is stored</h2>
+      <p>
+        In Google Cloud, region us-central1, in the United States. This implies an international data
+        transfer outside Chile.
+      </p>
+
+      <h2>9. How long we keep it and how to delete it</h2>
+      <ul>
+        <li>
+          Access tokens and connected accounts are kept while the network is connected. You can disconnect
+          Instagram or LinkedIn at any time in Radar, which deletes them at once. You can also remove Radar
+          from your Facebook settings (Settings &amp; privacy → Business integrations).
+        </li>
+        <li>
+          Records of published posts and their metrics are kept while the company uses Radar, as its
+          publishing history.
+        </li>
+        <li>Account and content data are kept while the account or the company is active.</li>
+      </ul>
+      <p>
+        <strong>Data deletion request:</strong> to delete all your data, including the Facebook and Instagram
+        data above, email <a href="mailto:soporte@codename.cl">soporte@codename.cl</a> from the address you use
+        in Radar with the subject “Delete my Radar data”. We delete it within 30 days and confirm by email.
+      </p>
+
+      <h2>10. Security</h2>
+      <p>
+        All traffic uses HTTPS, tokens are encrypted at rest and access to production data is limited to
+        Codename's technical team.
+      </p>
+
+      <h2>11. Your rights</h2>
+      <p>
+        You can exercise your rights of access, rectification, deletion and objection under Chilean Law
+        19.628 and its reform, Law 21.719, by writing to
+        <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>.
+      </p>
+
+      <h2>12. Changes to this policy</h2>
+      <p>
+        If we change this policy, we will publish the new version on this page and update the date below. If
+        the change affects what data we process or why, we will notify you by email before it takes effect.
+      </p>
+      <p><strong>Last updated:</strong> {updatedAt}.</p>
+    </div>
+  </section>
+</BaseLayout>
