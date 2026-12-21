@@ -7,6 +7,7 @@ author:
   url: "https://www.linkedin.com/in/rickyoncode"
 image: "/images/blog/hidden-cost-misspelled-addresses-shopify/rifki-kurniawan-k63Or81F8-M-unsplash.jpg"
 tags: ["shopify", "address normalization", "checkout", "shipping", "locfix", "ecommerce"]
+translationOf: "costo-oculto-direcciones-mal-escritas-shopify"
 ---
 
 ![The Hidden Cost of Misspelled Addresses](/images/blog/hidden-cost-misspelled-addresses-shopify/rifki-kurniawan-k63Or81F8-M-unsplash.jpg)

@@ -15,6 +15,9 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     // The entry's id in Radar, on the ones brought by `npm run radar:pull`.
     radarId: z.string().optional(),
+    // On English posts: slug of the Spanish original. Pairs both versions for
+    // hreflang and the browser-language redirect (slugs differ per language).
+    translationOf: z.string().optional(),
   }),
 });
 

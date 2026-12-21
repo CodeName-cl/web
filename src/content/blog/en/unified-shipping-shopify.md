@@ -7,6 +7,7 @@ author:
   url: "https://www.linkedin.com/in/rickyoncode"
 image: "/images/blog/envio-unificado-shopify/shipping.jpg"
 tags: ["shopify", "shipping", "ship smart", "logistics", "ecommerce"]
+translationOf: "envio-unificado-shopify"
 ---
 
 ![Unified Shipping with Ship Smart](/images/blog/envio-unificado-shopify/shipping.jpg)

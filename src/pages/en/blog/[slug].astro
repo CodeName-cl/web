@@ -39,6 +39,8 @@ const dateFormatted = post.data.date.toLocaleDateString("en-US", {
   ogImage={`https://codename.cl${post.data.image}`}
   ogType="article"
   canonicalUrl={`https://codename.cl/en/blog/${slug}`}
+  alternateEs={post.data.translationOf && `https://codename.cl/blog/${post.data.translationOf}`}
+  alternateEn={post.data.translationOf && `https://codename.cl/en/blog/${slug}`}
 >
   <Fragment slot="structured-data">
     <script

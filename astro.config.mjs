@@ -1,6 +1,19 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
-import { withSlash } from "./src/utils/seo.mjs";
+import { readFileSync } from "node:fs";
+import { hreflangLinks, withSlash } from "./src/utils/seo.mjs";
+
+const OUT_DIR = new URL("./dist/", import.meta.url);
+
+/** hreflang pairs a built page declares in its <head> (none if it has no translation). */
+function builtPageLinks(url) {
+  const path = new URL(url).pathname.replace(/^\/|\/$/g, "");
+  try {
+    return hreflangLinks(readFileSync(new URL(path ? `${path}/index.html` : "index.html", OUT_DIR), "utf8"));
+  } catch {
+    return [];
+  }
+}
 
 export default defineConfig({
   site: "https://codename.cl",
@@ -10,14 +23,19 @@ export default defineConfig({
       // /product-sentinel/* solo redirige a productsentinel.com: no van al sitemap.
       filter: (page) => !page.includes("/product-sentinel/"),
       // Misma URL final que sirve GitHub Pages (con barra), igual que el canonical.
-      serialize: (item) => ({ ...item, url: withSlash(item.url) }),
+      // Each es/en pair also lists its alternates (xhtml:link), as declared on the page.
+      serialize: (item) => {
+        const links = builtPageLinks(item.url);
+        return { ...item, url: withSlash(item.url), ...(links.length && { links }) };
+      },
     }),
   ],
   redirects: {
     // The old API-key guide named the wrong APIs (Maps Embed); its content now
     // lives in step 4 of the LocFix setup guide.
     "/docs/como-obtener-api-key-google-maps-shopify": "/docs/locfix-configuracion-inicial#paso-4",
-    // No hay portada en inglés: /en/ daba 404 en Google Search Console.
+    // There is no English home page: /en/ used to 404 in Google Search Console.
+    // Only typed or old links reach it; the language redirect no longer sends visitors here.
     "/en": "/en/blog/",
   },
   i18n: {

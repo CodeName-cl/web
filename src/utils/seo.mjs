@@ -16,3 +16,21 @@ export function withSlash(url) {
   u.pathname += "/";
   return u.href;
 }
+
+/**
+ * Reads the `<link rel="alternate" hreflang>` tags of a built page, in the
+ * `{ lang, url }` shape @astrojs/sitemap expects in `links`. The sitemap's own
+ * `i18n` option pairs pages by identical path, which our translated slugs
+ * (/blog/envio-unificado-shopify vs /en/blog/unified-shipping-shopify) never
+ * have; reading the page keeps the sitemap and the page declaring the same pairs.
+ */
+export function hreflangLinks(html) {
+  const links = [];
+  for (const [tag] of html.matchAll(/<link\b[^>]*>/gi)) {
+    if (!/\brel="alternate"/i.test(tag)) continue;
+    const lang = tag.match(/\bhreflang="([^"]+)"/i)?.[1];
+    const url = tag.match(/\bhref="([^"]+)"/i)?.[1];
+    if (lang && url) links.push({ lang, url });
+  }
+  return links;
+}
