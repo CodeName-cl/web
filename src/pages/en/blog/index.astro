@@ -32,7 +32,7 @@ function formatDate(date: Date) {
   <section id="breadcrumb">
     <nav aria-label="breadcrumb">
       <ol>
-        <li><a href="/en">{t("breadcrumb.home")}</a></li>
+        <li><a href="/en/blog/">{t("breadcrumb.home")}</a></li>
         <li>{t("blog.title")}</li>
       </ol>
     </nav>
@@ -48,7 +48,7 @@ function formatDate(date: Date) {
         posts.map((post) => {
           const { slug } = getLocaleFromPostId(post.id);
           return (
-            <a href={`/en/blog/${slug}`} class="article-card">
+            <a href={`/en/blog/${slug}/`} class="article-card">
               <div class="article-cover">
                 <img src={post.data.image} alt={post.data.title} loading="lazy" />
               </div>

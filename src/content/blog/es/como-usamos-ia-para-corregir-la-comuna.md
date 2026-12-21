@@ -55,4 +55,4 @@ Ship Smart mejora la precisión en el cálculo de costos de despacho y facilita 
 
 Si quieres usar nuestra librería, contáctanos y estaremos felices de ayudarte.
 
-Si quieres aprender más sobre optimización de envíos, revisa [este artículo](/blog/envio-unificado-shopify).
+Si quieres aprender más sobre optimización de envíos, revisa [este artículo](/blog/envio-unificado-shopify/).

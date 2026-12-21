@@ -1,5 +1,6 @@
 ---
 title: "Cómo usar IA para analizar datos de tu tienda Shopify"
+seoTitle: "Usar IA para analizar los datos de tu Shopify"
 description: "Descubre cómo usar inteligencia artificial para analizar datos de ventas en Shopify. Experimentamos con DeepSeek para extraer insights valiosos."
 date: 2025-01-29
 author:

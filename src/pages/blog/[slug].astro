@@ -1,4 +1,5 @@
 ---
+import { ogImageUrl } from "../../utils/meta.mjs";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ContactForm from "@components/ContactForm.astro";
 import { getCollection, render } from "astro:content";
@@ -34,10 +35,10 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
 ---
 
 <BaseLayout
-  title={`${post.data.title} | Codename`}
+  title={`${post.data.seoTitle ?? post.data.title} | Codename`}
   lang={lang}
   description={post.data.description}
-  ogImage={`https://codename.cl${post.data.image}`}
+  ogImage={ogImageUrl(post.data.ogImage ?? post.data.image)}
   ogType="article"
   canonicalUrl={`https://codename.cl/blog/${slug}`}
   langRedirect={hasEnglish}
@@ -73,7 +74,7 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
     <nav aria-label="breadcrumb">
       <ol>
         <li><a href="/">{t("breadcrumb.home")}</a></li>
-        <li><a href="/blog">{t("blog.title")}</a></li>
+        <li><a href="/blog/">{t("blog.title")}</a></li>
         <li>{post.data.title}</li>
       </ol>
     </nav>

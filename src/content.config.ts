@@ -12,6 +12,12 @@ const blog = defineCollection({
       url: z.string().url(),
     }),
     image: z.string(),
+    // Shorter <title> for search results (≤60 characters); the H1 keeps `title`.
+    seoTitle: z.string().max(60).optional(),
+    // Share image (path under /public); cropped to 1200×630. Defaults to `image`.
+    ogImage: z.string().optional(),
+    // Date of the last relevant edit; the sitemap's lastmod uses it over `date`.
+    updated: z.date().optional(),
     tags: z.array(z.string()).default([]),
     // The entry's id in Radar, on the ones brought by `npm run radar:pull`.
     radarId: z.string().optional(),
@@ -29,6 +35,12 @@ const docs = defineCollection({
       url: z.string().url(),
     }),
     image: z.string(),
+    // Shorter <title> for search results (≤60 characters); the H1 keeps `title`.
+    seoTitle: z.string().max(60).optional(),
+    // Share image (path under /public); cropped to 1200×630. Defaults to `image`.
+    ogImage: z.string().optional(),
+    // Date of the last relevant edit; the sitemap's lastmod uses it over `date`.
+    updated: z.date().optional(),
     tags: z.array(z.string()).default([]),
     // Optional explainer video shown above the title (path under /public).
     video: z.string().optional(),
