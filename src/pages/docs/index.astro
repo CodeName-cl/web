@@ -1,17 +1,18 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import { breadcrumbList } from "../../utils/seo.mjs";
 
 const posts = (await getCollection("docs")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
+// Docs exist only in Spanish: the /en redirect would land on a 404, hence langRedirect={false}.
 ---
 
 <BaseLayout
   title="Documentación de las Aplicaciones de Shopify | Codename"
   description="Encuentra guías y tutoriales para aprovechar al máximo las aplicaciones de Shopify de Codename. Configuración, optimización y soluciones rápidas."
   canonicalUrl="https://codename.cl/docs"
-  // Docs exist only in Spanish: the /en redirect would land on a 404.
   langRedirect={false}
 >
   <Fragment slot="structured-data">
@@ -105,13 +106,17 @@ const posts = (await getCollection("docs")).sort(
         offers: { "@type": "Offer", price: "35", priceCurrency: "USD" },
       })}
     />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(breadcrumbList([{ name: "Inicio", path: "/" }, { name: "Documentación", path: "/docs" }]))}
+    />
   </Fragment>
 
   <section id="breadcrumb">
     <nav aria-label="breadcrumb">
       <ol>
         <li><a href="/">Inicio</a></li>
-        <li>Docs</li>
+        <li>Documentación</li>
       </ol>
     </nav>
   </section>

@@ -9,7 +9,10 @@
 import LandingLayout from "@layouts/LandingLayout.astro";
 import LeadForm from "@components/landing/LeadForm.astro";
 import ProductVideo from "@components/landing/ProductVideo.astro";
+import { getCollection } from "astro:content";
+import { getLocaleFromPostId } from "@i18n/utils";
 import { campaign, products, withUtm } from "../../config/landings";
+import { postsAboutApp } from "../../utils/related.mjs";
 
 type Variant = "general" | "black" | "navidad";
 interface Props { variant?: Variant }
@@ -96,6 +99,24 @@ const baseFaqs = [
   },
 ];
 const faqs = COPY.timingFaq ? [COPY.timingFaq, ...baseFaqs] : baseFaqs;
+
+// Setup guide and Spanish articles about LocFix, linked at the end of the page.
+const guide = (await getCollection("docs")).find((doc) => doc.id === "locfix-configuracion-inicial");
+const articles = postsAboutApp(
+  "locfix",
+  (await getCollection("blog"))
+    .filter((entry) => getLocaleFromPostId(entry.id).locale === "es")
+    .map((entry) => ({
+      href: `/blog/${getLocaleFromPostId(entry.id).slug}`,
+      title: entry.data.title,
+      tags: entry.data.tags,
+      date: entry.data.date,
+    })),
+);
+const readMore = [
+  ...(guide ? [{ href: `/docs/${guide.id}`, title: guide.data.title, kind: "Guía" }] : []),
+  ...articles.map((article) => ({ href: article.href, title: article.title, kind: "Artículo" })),
+];
 ---
 
 <LandingLayout
@@ -249,7 +270,7 @@ const faqs = COPY.timingFaq ? [COPY.timingFaq, ...baseFaqs] : baseFaqs;
           asistida, lo dejamos funcionando juntos.
         </p>
         <p class="api-link">
-          ¿Prefieres hacerlo tú? <a href="/docs/como-obtener-api-key-google-maps-shopify" target="_blank" rel="noopener">Sigue nuestra guía paso a paso</a>.
+          ¿Prefieres hacerlo tú? <a href="/docs/locfix-configuracion-inicial#paso-4" target="_blank" rel="noopener">Sigue nuestra guía paso a paso</a>.
         </p>
       </div>
       <div class="price-card">
@@ -311,7 +332,27 @@ const faqs = COPY.timingFaq ? [COPY.timingFaq, ...baseFaqs] : baseFaqs;
     </div>
   </section>
 
-  <!-- 8. Cierre -->
+  <!-- 8. Guides and articles -->
+  {readMore.length > 0 && (
+    <section class="lp-section alt">
+      <div class="lp-wrap">
+        <span class="kicker">Para leer</span>
+        <h2>Guías y artículos sobre LocFix</h2>
+        <ul class="read-more">
+          {readMore.map((item) => (
+            <li>
+              <a href={item.href}>
+                <small>{item.kind}</small>
+                <span>{item.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- 9. Closing -->
   <section class="lp-section dark" data-hide-sticky>
     <div class="lp-wrap final-cta">
       <h2>{COPY.finalTitle}</h2>
@@ -378,6 +419,12 @@ const faqs = COPY.timingFaq ? [COPY.timingFaq, ...baseFaqs] : baseFaqs;
   .api-link { margin-top: 16px; }
   .api-link a { color: var(--indigo); font-weight: 600; }
   .plus-note { margin-top: 12px; text-align: center; font-size: 0.875rem; color: var(--s500); }
+
+  .read-more { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; }
+  @media (min-width: 900px) { .read-more { grid-template-columns: repeat(3, 1fr); } }
+  .read-more a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 20px; border-radius: 12px; background: #fff; border: 1px solid var(--s200); color: var(--s900); font-weight: 700; text-decoration: none; }
+  .read-more a:hover { border-color: var(--indigo); }
+  .read-more small { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--indigo); }
 
   .final-cta { text-align: center; }
   .final-cta .lp-lead { margin: 0 auto 24px; }

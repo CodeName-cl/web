@@ -1,7 +1,11 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ContactForm from "@components/ContactForm.astro";
+import RelatedLinks from "@components/RelatedLinks.astro";
 import { getCollection, render } from "astro:content";
+import { getLocaleFromPostId } from "@i18n/utils";
+import { appsOf, postsAboutApp } from "../../utils/related.mjs";
+import { breadcrumbList } from "../../utils/seo.mjs";
 
 export async function getStaticPaths() {
   const posts = await getCollection("docs");
@@ -13,6 +17,27 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const pagePath = `/docs/${post.id}`;
+
+// Spanish articles about the same apps as this doc.
+const apps = appsOf(post.data.tags);
+const articles = (await getCollection("blog"))
+  .filter((entry) => getLocaleFromPostId(entry.id).locale === "es")
+  .map((entry) => ({
+    href: `/blog/${getLocaleFromPostId(entry.id).slug}`,
+    slug: getLocaleFromPostId(entry.id).slug,
+    tags: entry.data.tags,
+    date: entry.data.date,
+    title: entry.data.title,
+    description: entry.data.description,
+    image: entry.data.image,
+  }));
+const appArticles = [
+  ...new Set(apps.flatMap((app) => postsAboutApp(app.key, articles))),
+].slice(0, 3);
+const articlesHeading = apps.length
+  ? `Artículos sobre ${apps.map((app) => app.name).join(" y ")}`
+  : undefined;
 
 const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
   timeZone: "UTC",
@@ -20,6 +45,7 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
   month: "long",
   day: "numeric",
 });
+// Docs exist only in Spanish: the /en redirect would land on a 404, hence langRedirect={false}.
 ---
 
 <BaseLayout
@@ -27,8 +53,7 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
   description={post.data.description}
   ogImage={`https://codename.cl${post.data.image}`}
   ogType="article"
-  canonicalUrl={`https://codename.cl/docs/${post.id}`}
-  // Docs exist only in Spanish: the /en redirect would land on a 404.
+  canonicalUrl={`https://codename.cl${pagePath}`}
   langRedirect={false}
 >
   <Fragment slot="structured-data">
@@ -55,6 +80,16 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
         datePublished: post.data.date.toISOString().split("T")[0],
         image: `https://codename.cl${post.data.image}`,
       })}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(
+        breadcrumbList([
+          { name: "Inicio", path: "/" },
+          { name: "Documentación", path: "/docs" },
+          { name: post.data.title, path: pagePath },
+        ]),
+      )}
     />
   </Fragment>
 
@@ -93,6 +128,13 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
       <p>{dateFormatted}</p>
     </aside>
   </section>
+
+  <RelatedLinks
+    posts={appArticles}
+    tags={post.data.tags}
+    currentPath={pagePath}
+    heading={articlesHeading}
+  />
 
   <ContactForm />
 </BaseLayout>
