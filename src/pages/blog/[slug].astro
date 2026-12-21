@@ -10,19 +10,24 @@ const t = useTranslations(lang);
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
-  const english = new Set(posts.map((post) => post.id).filter((id) => id.startsWith("en/")));
+  // Spanish slug -> English slug, from the `translationOf` of each English post.
+  const english = new Map(
+    posts
+      .filter((post) => getLocaleFromPostId(post.id).locale === "en" && post.data.translationOf)
+      .map((post) => [post.data.translationOf, getLocaleFromPostId(post.id).slug]),
+  );
   return posts
     .filter((post) => getLocaleFromPostId(post.id).locale === "es")
     .map((post) => {
       const { slug } = getLocaleFromPostId(post.id);
       return {
         params: { slug },
-        props: { post, hasEnglish: english.has(`en/${slug}`) },
+        props: { post, englishSlug: english.get(slug) },
       };
     });
 }
 
-const { post, hasEnglish } = Astro.props;
+const { post, englishSlug } = Astro.props;
 const { Content } = await render(post);
 const { slug } = getLocaleFromPostId(post.id);
 
@@ -41,7 +46,8 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
   ogImage={ogImageUrl(post.data.ogImage ?? post.data.image)}
   ogType="article"
   canonicalUrl={`https://codename.cl/blog/${slug}`}
-  langRedirect={hasEnglish}
+  alternateEs={englishSlug && `https://codename.cl/blog/${slug}`}
+  alternateEn={englishSlug && `https://codename.cl/en/blog/${englishSlug}`}
 >
   <Fragment slot="structured-data">
     <script

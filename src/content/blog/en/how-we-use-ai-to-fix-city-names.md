@@ -7,6 +7,7 @@ author:
   url: "https://www.linkedin.com/in/rickyoncode"
 image: "/images/blog/como-usamos-ia-para-completar-la-comuna/alina-grubnyak-ZiQkhI7417A-unsplash.jpg"
 tags: ["shopify", "artificial intelligence", "shipping", "ship smart", "locfix"]
+translationOf: "como-usamos-ia-para-corregir-la-comuna"
 ---
 
 ![How We Use AI to Fix City Names](/images/blog/como-usamos-ia-para-completar-la-comuna/alina-grubnyak-ZiQkhI7417A-unsplash.jpg)

@@ -8,6 +8,7 @@ author:
   url: "https://www.linkedin.com/in/rickyoncode"
 image: "/images/blog/mejorar-velocidad-tienda-shopify/person-navigating-a-website.jpg"
 tags: ["shopify", "speed", "optimization", "performance", "ecommerce"]
+translationOf: "mejorar-velocidad-tienda-shopify"
 ---
 
 ![Shopify Store Speed Optimization](/images/blog/mejorar-velocidad-tienda-shopify/person-navigating-a-website.jpg)

@@ -16,7 +16,10 @@ interface Props {
   canonicalUrl?: string;
   alternateEs?: string;
   alternateEn?: string;
-  /** Desactívalo en páginas sin versión en inglés, para que no redirijan a un 404. */
+  /**
+   * Sends English browsers to `alternateEn`. Only pages with an English version
+   * redirect; set it to false to keep a bilingual page from redirecting.
+   */
   langRedirect?: boolean;
 }
 
@@ -35,6 +38,9 @@ const {
 const canonical = withSlash(canonicalUrl ?? Astro.url.href);
 const altEs = withSlash(alternateEs);
 const altEn = withSlash(alternateEn);
+// hreflang only makes sense when both versions exist; x-default is the Spanish one.
+const bilingual = Boolean(altEs && altEn);
+const enPath = bilingual ? new URL(altEn).pathname : null;
 
 const pageTitle = fitTitle(title);
 
@@ -67,8 +73,9 @@ const desc = description || t("meta.description");
 
     <link rel="canonical" href={canonical} />
 
-    {altEs && <link rel="alternate" hreflang="es" href={altEs} />}
-    {altEn && <link rel="alternate" hreflang="en" href={altEn} />}
+    {bilingual && <link rel="alternate" hreflang="es" href={altEs} />}
+    {bilingual && <link rel="alternate" hreflang="en" href={altEn} />}
+    {bilingual && <link rel="alternate" hreflang="x-default" href={altEs} />}
 
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
@@ -109,18 +116,18 @@ const desc = description || t("meta.description");
     <title>{pageTitle}</title>
 
     <!-- Language detection redirect -->
-    {langRedirect && (
-    <script is:inline>
+    {langRedirect && enPath && (
+    <script is:inline define:vars={{ enPath }}>
       (function () {
-        // Los buscadores renderizan con el navegador en inglés: sin esta salida, Googlebot
-        // termina en /en/ (noindex) y nunca indexa las páginas en español.
+        // Crawlers render with an English browser: without this exit, Googlebot would be
+        // sent to the English version and never index the Spanish pages.
         if (/bot|crawl|spider|slurp|lighthouse|bingpreview|facebookexternalhit|embedly|preview/i.test(navigator.userAgent)) return;
         if (document.cookie.indexOf("lang_pref=") !== -1) return;
         var isEnglish =
           (navigator.language || navigator.userLanguage || "").substring(0, 2) === "en";
         if (isEnglish && window.location.pathname.indexOf("/en") !== 0) {
           document.cookie = "lang_pref=en;path=/;max-age=31536000;SameSite=Lax";
-          window.location.replace("/en" + window.location.pathname);
+          window.location.replace(enPath);
         } else {
           document.cookie =
             "lang_pref=es;path=/;max-age=31536000;SameSite=Lax";
