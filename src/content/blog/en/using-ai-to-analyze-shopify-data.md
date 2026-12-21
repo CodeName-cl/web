@@ -7,6 +7,7 @@ author:
   url: "https://www.linkedin.com/in/rickyoncode"
 image: "/images/blog/usar-deepseek-en-ecommerce/deepseek.jpg"
 tags: ["shopify", "artificial intelligence", "deepseek", "data analysis", "ecommerce"]
+translationOf: "usar-deepseek-en-ecommerce"
 ---
 
 ![How to Use AI to Analyze Your Shopify Store Data](/images/blog/usar-deepseek-en-ecommerce/deepseek.jpg)

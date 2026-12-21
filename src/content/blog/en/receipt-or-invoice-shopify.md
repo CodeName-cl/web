@@ -7,6 +7,7 @@ author:
   url: "https://www.linkedin.com/in/rickyoncode"
 image: "/images/blog/boleta-o-factura-shopify/adrien-delforge-CrHG_ZYn1Dw-unsplash.jpg"
 tags: ["shopify", "receipt", "invoice", "checkout", "billboost"]
+translationOf: "boleta-o-factura-shopify"
 ---
 
 ![Receipt or Invoice Selector in Shopify](/images/blog/boleta-o-factura-shopify/adrien-delforge-CrHG_ZYn1Dw-unsplash.jpg)
