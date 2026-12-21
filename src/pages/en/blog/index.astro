@@ -2,6 +2,7 @@
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ContactForm from "@components/ContactForm.astro";
 import { getCollection } from "astro:content";
+import { breadcrumbList } from "../../../utils/seo.mjs";
 import { useTranslations, getLocaleFromPostId } from "@i18n/utils";
 
 const lang = "en";
@@ -29,6 +30,13 @@ function formatDate(date: Date) {
   alternateEs="https://codename.cl/blog"
   alternateEn="https://codename.cl/en/blog"
 >
+  <Fragment slot="structured-data">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(breadcrumbList([{ name: t("breadcrumb.home"), path: "/" }, { name: t("blog.title"), path: "/en/blog" }]))}
+    />
+  </Fragment>
+
   <section id="breadcrumb">
     <nav aria-label="breadcrumb">
       <ol>

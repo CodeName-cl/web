@@ -36,6 +36,10 @@ export const ui = {
     "footer.privacy": "Política de privacidad",
     "article.author": "Autor",
     "article.date": "Fecha de modificación",
+    "related.title": "Artículos relacionados",
+    "related.apps": "Apps de este artículo",
+    "related.landing": "conoce la app",
+    "related.inSpanish": "",
     "skip": "Saltar al contenido",
     "meta.description":
       "Descubre nuestras aplicaciones Shopify que transforman tu tienda, mejoran tus conversiones y te ayudan a crecer.",
@@ -70,6 +74,10 @@ export const ui = {
     "footer.privacy": "Privacy policy",
     "article.author": "Author",
     "article.date": "Last modified",
+    "related.title": "Related articles",
+    "related.apps": "Apps in this article",
+    "related.landing": "learn about the app (in Spanish)",
+    "related.inSpanish": "(in Spanish)",
     "skip": "Skip to content",
     "meta.description":
       "Discover our Shopify apps that transform your store, improve your conversions and help you grow.",

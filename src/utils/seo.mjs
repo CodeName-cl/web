@@ -34,3 +34,23 @@ export function hreflangLinks(html) {
   }
   return links;
 }
+
+const SITE = "https://codename.cl";
+
+/**
+ * schema.org BreadcrumbList for the visible breadcrumb of a page.
+ * `items` are `{ name, path }` from the home page down to the current page;
+ * URLs get the final trailing slash, like the canonical.
+ */
+export function breadcrumbList(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(({ name, path }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: withSlash(`${SITE}${path}`),
+    })),
+  };
+}

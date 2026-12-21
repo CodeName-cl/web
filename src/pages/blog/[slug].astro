@@ -2,8 +2,11 @@
 import { ogImageUrl } from "../../utils/meta.mjs";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ContactForm from "@components/ContactForm.astro";
+import RelatedLinks from "@components/RelatedLinks.astro";
 import { getCollection, render } from "astro:content";
 import { useTranslations, getLocaleFromPostId } from "@i18n/utils";
+import { relatedMap } from "../../utils/related.mjs";
+import { breadcrumbList, withSlash } from "../../utils/seo.mjs";
 
 const lang = "es";
 const t = useTranslations(lang);
@@ -16,20 +19,31 @@ export async function getStaticPaths() {
       .filter((post) => getLocaleFromPostId(post.id).locale === "en" && post.data.translationOf)
       .map((post) => [post.data.translationOf, getLocaleFromPostId(post.id).slug]),
   );
-  return posts
+  const spanish = posts
     .filter((post) => getLocaleFromPostId(post.id).locale === "es")
-    .map((post) => {
-      const { slug } = getLocaleFromPostId(post.id);
-      return {
-        params: { slug },
-        props: { post, englishSlug: english.get(slug) },
-      };
-    });
+    .map((post) => ({ post, slug: getLocaleFromPostId(post.id).slug }));
+  const related = relatedMap(
+    spanish.map(({ post, slug }) => ({
+      slug,
+      tags: post.data.tags,
+      date: post.data.date,
+      href: `/blog/${slug}`,
+      title: post.data.title,
+      description: post.data.description,
+      image: post.data.image,
+    })),
+  );
+  return spanish.map(({ post, slug }) => ({
+    params: { slug },
+    props: { post, englishSlug: english.get(slug), related: related.get(slug) ?? [] },
+  }));
 }
 
-const { post, englishSlug } = Astro.props;
+const { post, englishSlug, related } = Astro.props;
 const { Content } = await render(post);
 const { slug } = getLocaleFromPostId(post.id);
+
+const pagePath = `/blog/${slug}`;
 
 const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
   timeZone: "UTC",
@@ -54,8 +68,11 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
       type="application/ld+json"
       set:html={JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "Article",
+        "@type": "BlogPosting",
         headline: post.data.title,
+        url: withSlash(`https://codename.cl${pagePath}`),
+        mainEntityOfPage: withSlash(`https://codename.cl${pagePath}`),
+        inLanguage: lang,
         description: post.data.description,
         author: {
           "@type": "Person",
@@ -71,8 +88,20 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
           },
         },
         datePublished: post.data.date.toISOString().split("T")[0],
+        dateModified: post.data.date.toISOString().split("T")[0],
         image: `https://codename.cl${post.data.image}`,
+        keywords: post.data.tags.join(", ") || undefined,
       })}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(
+        breadcrumbList([
+          { name: t("breadcrumb.home"), path: "/" },
+          { name: t("blog.title"), path: "/blog" },
+          { name: post.data.title, path: pagePath },
+        ]),
+      )}
     />
   </Fragment>
 
@@ -100,6 +129,8 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
       <p>{dateFormatted}</p>
     </aside>
   </section>
+
+  <RelatedLinks lang={lang} posts={related} tags={post.data.tags} currentPath={pagePath} />
 
   <ContactForm lang={lang} />
 </BaseLayout>
