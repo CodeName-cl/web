@@ -1,5 +1,6 @@
 ---
 title: "The Hidden Cost of Misspelled Addresses in Your Shopify Checkout"
+seoTitle: "Misspelled Addresses in Shopify: The Hidden Cost"
 description: "How misspelled city names at checkout create hidden operational costs for Shopify merchants in Chile — and how automated address normalization eliminates them."
 date: 2026-03-13
 author:

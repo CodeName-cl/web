@@ -1,5 +1,6 @@
 ---
 title: "Mira qué hacen tus apps sin salir de los informes de Shopify"
+seoTitle: "Actividad de tus apps en los informes de Shopify"
 description: "Shopify Analytics ya muestra la actividad de las apps compatibles, como correos enviados o premios canjeados. Te contamos cómo verla en tu tienda."
 date: 2026-12-21
 author:

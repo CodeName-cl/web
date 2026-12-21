@@ -1,4 +1,5 @@
 ---
+import { ogImageUrl } from "../../utils/meta.mjs";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ContactForm from "@components/ContactForm.astro";
 import { getCollection, render } from "astro:content";
@@ -23,9 +24,9 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
 ---
 
 <BaseLayout
-  title={`${post.data.title} | Codename`}
+  title={`${post.data.seoTitle ?? post.data.title} | Codename`}
   description={post.data.description}
-  ogImage={`https://codename.cl${post.data.image}`}
+  ogImage={ogImageUrl(post.data.ogImage ?? post.data.image)}
   ogType="article"
   canonicalUrl={`https://codename.cl/docs/${post.id}`}
   // Docs exist only in Spanish: the /en redirect would land on a 404.
@@ -62,7 +63,7 @@ const dateFormatted = post.data.date.toLocaleDateString("es-CL", {
     <nav aria-label="breadcrumb">
       <ol>
         <li><a href="/">Inicio</a></li>
-        <li><a href="/docs">Documentación</a></li>
+        <li><a href="/docs/">Documentación</a></li>
         <li>{post.data.title}</li>
       </ol>
     </nav>

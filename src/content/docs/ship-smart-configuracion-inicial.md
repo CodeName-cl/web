@@ -5,7 +5,7 @@ date: 2024-02-01
 author:
   name: "Ricardo Silva"
   url: "https://www.linkedin.com/in/rickyoncode"
-image: "/images/docs/ship-smart-getting-started/ship-smart.webp"
+image: "/docs/ship-smart-getting-started/ship-smart.webp"
 tags: ["shopify", "ship-smart", "configuración", "envíos"]
 ---
 

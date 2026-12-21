@@ -1,5 +1,6 @@
 ---
 title: "4 Foolproof Strategies to Improve Your Shopify Store Speed"
+seoTitle: "4 Strategies to Speed Up Your Shopify Store"
 description: "Discover how to increase your Shopify store speed with 4 key strategies. Reduce load times, optimize images and improve your website performance."
 date: 2025-01-30
 author:

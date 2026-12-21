@@ -4,11 +4,13 @@ import { useTranslations } from "@i18n/utils";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import { withSlash } from "../utils/seo.mjs";
+import { fitTitle, ogImageUrl, OG_HEIGHT, OG_WIDTH } from "../utils/meta.mjs";
 
 interface Props {
   title: string;
   lang?: Lang;
   description?: string;
+  /** Absolute URL of a 1200×630 image; see ogImageUrl(). Defaults to the site's share image. */
   ogImage?: string;
   ogType?: string;
   canonicalUrl?: string;
@@ -25,7 +27,7 @@ const {
   title,
   lang = "es",
   description,
-  ogImage = "https://codename.cl/logo.png",
+  ogImage = ogImageUrl(),
   ogType = "website",
   canonicalUrl,
   alternateEs,
@@ -39,6 +41,8 @@ const altEn = withSlash(alternateEn);
 // hreflang only makes sense when both versions exist; x-default is the Spanish one.
 const bilingual = Boolean(altEs && altEn);
 const enPath = bilingual ? new URL(altEn).pathname : null;
+
+const pageTitle = fitTitle(title);
 
 const t = useTranslations(lang);
 const desc = description || t("meta.description");
@@ -56,6 +60,8 @@ const desc = description || t("meta.description");
     <meta property="og:title" content={title} />
     <meta property="og:description" content={desc} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
 
@@ -107,7 +113,7 @@ const desc = description || t("meta.description");
       })(window, document, "script", "dataLayer", "GTM-5CWP9SPQ");
     </script>
 
-    <title>{title}</title>
+    <title>{pageTitle}</title>
 
     <!-- Language detection redirect -->
     {langRedirect && enPath && (

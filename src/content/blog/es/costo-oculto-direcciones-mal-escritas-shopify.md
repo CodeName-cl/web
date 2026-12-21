@@ -1,5 +1,6 @@
 ---
 title: "El costo oculto de las direcciones mal escritas en tu checkout de Shopify"
+seoTitle: "El costo oculto de las direcciones mal escritas en Shopify"
 description: "Cómo las comunas mal escritas en el checkout generan costos operacionales ocultos para los comerciantes de Shopify en Chile — y cómo la normalización automática de direcciones los elimina."
 date: 2026-03-13
 author:
