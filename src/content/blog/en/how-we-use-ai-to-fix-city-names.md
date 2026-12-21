@@ -56,4 +56,4 @@ Ship Smart improves the accuracy of shipping cost calculations and facilitates c
 
 If you want to use our library, contact us and we'll be happy to help.
 
-If you want to learn more about shipping optimization, check out [this article](/en/blog/unified-shipping-shopify).
+If you want to learn more about shipping optimization, check out [this article](/en/blog/unified-shipping-shopify/).

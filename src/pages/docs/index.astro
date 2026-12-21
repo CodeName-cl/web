@@ -131,7 +131,7 @@ const posts = (await getCollection("docs")).sort(
           <div class="article-card">
             <h3>{post.data.title}</h3>
             <p>{post.data.description}</p>
-            <a href={`/docs/${post.id}`}>Leer más &rarr;</a>
+            <a href={`/docs/${post.id}/`}>Leer más &rarr;</a>
           </div>
         ))
       }
@@ -147,7 +147,7 @@ const posts = (await getCollection("docs")).sort(
     <h2 class="faq-heading">Preguntas Frecuentes sobre Ship Smart</h2>
     <details>
       <summary>¿Cómo configuro Ship Smart en Shopify?</summary>
-      <p>Puedes seguir nuestra <a href="/docs/ship-smart-configuracion-inicial">guía paso a paso</a> para configurar Ship Smart en tu tienda Shopify.</p>
+      <p>Puedes seguir nuestra <a href="/docs/ship-smart-configuracion-inicial/">guía paso a paso</a> para configurar Ship Smart en tu tienda Shopify.</p>
     </details>
     <details>
       <summary>¿Ship Smart funciona con cualquier tienda Shopify?</summary>

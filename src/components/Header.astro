@@ -8,7 +8,9 @@ interface Props {
 
 const { lang = "es" } = Astro.props;
 const t = useTranslations(lang);
-const home = getLocalePath("/", lang);
+// There is no English home page (/en/ redirects to the English blog), and the
+// sections and docs exist only in Spanish: link straight to the final URLs.
+const home = lang === "en" ? "/en/blog/" : "/";
 ---
 
 <header>
@@ -66,12 +68,11 @@ const home = getLocalePath("/", lang);
 
     <nav>
       <ul>
-        <li><a href={`${home}#apps-section`}>{t("nav.apps")}</a></li>
-        <li><a href={`${home}#why-choose-us`}>{t("nav.why")}</a></li>
-        <li><a href={`${home}#contact`}>{t("nav.contact")}</a></li>
-        <li><a href={getLocalePath("/blog", lang)}>{t("blog.title")}</a></li>
-        {/* Docs exist only in Spanish: there is no /en/docs. */}
-        <li><a href="/docs">{t("nav.docs")}</a></li>
+        <li><a href="/#apps-section">{t("nav.apps")}</a></li>
+        <li><a href="/#why-choose-us">{t("nav.why")}</a></li>
+        <li><a href="/#contact">{t("nav.contact")}</a></li>
+        <li><a href={`${getLocalePath("/blog", lang)}/`}>{t("blog.title")}</a></li>
+        <li><a href="/docs/">{t("nav.docs")}</a></li>
       </ul>
     </nav>
   </div>

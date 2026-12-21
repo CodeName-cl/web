@@ -1,5 +1,6 @@
 ---
 title: "Meta ya recibe tus productos de Shopify por defecto: dónde revisarlo"
+seoTitle: "Meta recibe tus productos de Shopify por defecto"
 description: "Meta aparece como canal de IA en tu admin de Shopify y recibe tus productos por defecto. Te contamos dónde revisar el acceso y los resultados."
 date: 2026-12-21
 author:

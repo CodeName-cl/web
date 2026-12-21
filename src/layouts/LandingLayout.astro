@@ -12,6 +12,7 @@
  */
 import { campaign } from "../config/landings";
 import { withSlash } from "../utils/seo.mjs";
+import { fitTitle, ogImageUrl, OG_HEIGHT, OG_WIDTH } from "../utils/meta.mjs";
 
 interface Props {
   title: string;
@@ -37,7 +38,7 @@ const {
   productName,
   icon,
   canonicalUrl: rawCanonical,
-  ogImage = "https://codename.cl/logo.png",
+  ogImage = ogImageUrl(),
   primaryCta,
   favicon,
   wordmark,
@@ -53,12 +54,14 @@ const hasChat = Boolean(chat?.workspace && chat?.space);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
+    <title>{fitTitle(title)}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content="es_CL" />
@@ -178,7 +181,7 @@ const hasChat = Boolean(chat?.workspace && chat?.space);
           {productName} es una app de <a href="https://codename.cl" target="_blank" rel="noopener">Codename</a>,
           partner de Shopify en Chile.
         </p>
-        <p><a href="/policies/privacy.html">Política de privacidad</a></p>
+        <p><a href="/privacidad/">Política de privacidad</a></p>
       </div>
     </footer>
 

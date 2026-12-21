@@ -1,5 +1,6 @@
 ---
 title: "4 Estrategias infalibles para mejorar la velocidad de tu tienda Shopify"
+seoTitle: "4 estrategias para acelerar tu tienda Shopify"
 description: "Descubre cómo aumentar la velocidad de tu tienda online en Shopify con 4 estrategias clave. Reduce tiempos de carga, optimiza imágenes y mejora el rendimiento de tu sitio web."
 date: 2025-01-30
 author:

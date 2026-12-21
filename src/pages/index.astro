@@ -407,7 +407,7 @@ function formatDate(date: Date) {
       {
         blogPosts.map((post) => (
           <a
-            href={`/blog/${getLocaleFromPostId(post.id).slug}`}
+            href={`/blog/${getLocaleFromPostId(post.id).slug}/`}
             class="article-card"
           >
             <div class="article-cover">
@@ -433,7 +433,7 @@ function formatDate(date: Date) {
       }
     </div>
 
-    <a href="/blog" class="btn-blog-all">
+    <a href="/blog/" class="btn-blog-all">
       Ver todo el blog <span aria-hidden="true">→</span>
     </a>
   </section>

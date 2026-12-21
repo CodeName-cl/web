@@ -56,7 +56,7 @@ function formatDate(date: Date) {
         posts.map((post) => {
           const { slug } = getLocaleFromPostId(post.id);
           return (
-            <a href={`/blog/${slug}`} class="article-card">
+            <a href={`/blog/${slug}/`} class="article-card">
               <div class="article-cover">
                 <img src={post.data.image} alt={post.data.title} loading="lazy" />
               </div>

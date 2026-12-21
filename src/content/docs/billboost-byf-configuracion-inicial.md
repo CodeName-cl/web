@@ -5,7 +5,7 @@ date: 2025-03-31
 author:
   name: "Ricardo Silva"
   url: "https://www.linkedin.com/in/rickyoncode"
-image: "/images/docs/ship-smart-getting-started/ship-smart.webp"
+image: "/docs/ship-smart-getting-started/ship-smart.webp"
 tags: ["shopify", "billboost", "boleta", "factura", "checkout"]
 ---
 
