@@ -1,0 +1,91 @@
+---
+// English version of billboost/privacidad.astro. Keep both in step.
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const updatedAt = "December 22, 2026";
+---
+
+<BaseLayout
+  title="BillBoost Privacy Policy | Codename"
+  lang="en"
+  description="What data BillBoost Boleta o Factura, Codename's Shopify app that collects receipt or invoice details at purchase, processes, why, and how long it is kept."
+  canonicalUrl="https://codename.cl/en/billboost/privacy"
+  alternateEs="https://codename.cl/billboost/privacidad"
+  alternateEn="https://codename.cl/en/billboost/privacy"
+  langRedirect={false}
+>
+  <section id="breadcrumb">
+    <nav aria-label="breadcrumb">
+      <ol>
+        <li><a href="/en/blog/">Home</a></li>
+        <li>BillBoost Privacy Policy</li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="article" class="article-container">
+    <div class="article-content">
+      <h1>BillBoost Privacy Policy</h1>
+      <p><a href="/billboost/privacidad/" hreflang="es" lang="es">Leer esta política en español</a></p>
+      <p>BillBoost Boleta o Factura is a Shopify app that lets buyers choose a receipt (boleta) or an invoice (factura) and enter their tax details in the cart or at checkout, in stores in Chile, Peru and Mexico. BillBoost does not issue tax documents: it saves the details on the order so the store can issue them. This policy explains what data it processes, why, who it is shared with and how long it is kept.</p>
+      <h2>1. Controller</h2>
+      <p>BillBoost is a product of Code Name Tec. SpA (Codename), RUT 77.568.014-8, Santa Laura, parcela 29, lote C, Futrono, Chile. For any question, write to <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>.</p>
+      <p>We process buyers' data on behalf of the store that installed BillBoost, which is responsible for it. Codename is responsible for the store's own data.</p>
+      <h2>2. Buyers' data</h2>
+      <p>Depending on the country and the store's settings, the buyer may enter:</p>
+      <ul>
+        <li>The document type: receipt or invoice.</li>
+        <li>Their tax ID: RUT (Chile), RUC (Peru) or RFC (Mexico).</li>
+        <li>The company name, line of business or tax regime, and the invoice use (Mexico).</li>
+        <li>The tax address: street, number, comuna, district or colonia, municipality, region or state, and postal code.</li>
+      </ul>
+      <p>These details are saved as cart and order attributes <strong>in Shopify</strong>, where the store sees them to issue the document. We do not store them in our database.</p>
+      <p>In addition, for features the store turns on:</p>
+      <ul>
+        <li><strong>Business (B2B) customers</strong>: if the buyer is signed in as a company's customer, we ask Shopify for that company's name to fill in the company name.</li>
+        <li><strong>New orders</strong>: Shopify notifies us of each order so we can tag it when its total exceeds the amount the store set. From that notice we use the order's ID and total.</li>
+        <li><strong>Address autocomplete</strong>: if the store turns it on with its own Google key, what the buyer types in the address is sent from their browser to Google Maps to suggest addresses. That is governed by Google's privacy policy.</li>
+      </ul>
+      <p>We do not receive payment data.</p>
+      <h2>3. Store data</h2>
+      <ul>
+        <li>The store's domain and the credentials Shopify gives the app to work in it.</li>
+        <li>BillBoost's settings for the cart and checkout.</li>
+        <li>The plan subscribed to. Shopify handles billing: we do not see card details.</li>
+        <li>If someone from the store writes to us through the app's support chat, the conversation and the contact details they give us.</li>
+      </ul>
+      <h2>4. What we use the data for</h2>
+      <ul>
+        <li>Showing the receipt or invoice fields and checking their format.</li>
+        <li>Saving the tax details on the order so the store can issue the document.</li>
+        <li>Adding the tags the store configured to orders.</li>
+        <li>Detecting failures and providing support.</li>
+      </ul>
+      <p>We do not sell the data, do not use it for advertising and do not contact buyers.</p>
+      <h2>5. Who we share it with</h2>
+      <p>We use these providers, and each receives only what it needs:</p>
+      <ul>
+        <li><strong>Shopify</strong>: the platform where the app, cart and checkout run, and where the tax details are stored.</li>
+        <li><strong>Google Cloud</strong>: hosts our servers, database and logs.</li>
+        <li><strong>Google Maps</strong>: only if the store turns on address autocomplete with its key.</li>
+        <li><strong>Discord</strong>: used for internal notices about stores, such as their domain. It receives no buyer data.</li>
+      </ul>
+      <p>We may also disclose data when a law or a competent authority requires it.</p>
+      <h2>6. Where it is stored</h2>
+      <p>Tax details stay in Shopify. What we process is stored on Google Cloud, in the United States. This involves an international transfer from the buyer's and the store's country. Data always travels encrypted (HTTPS).</p>
+      <h2>7. How long we keep it</h2>
+      <ul>
+        <li><strong>Buyers' tax details</strong>: we do not keep them. They stay on the order, in Shopify, for as long as the store keeps it.</li>
+        <li><strong>Technical logs</strong>: 30 days. They include the ID and total of processed orders and, for business customers, the company name looked up.</li>
+        <li><strong>Store settings and credentials</strong>: while it uses BillBoost and afterwards, until it asks us to delete them.</li>
+      </ul>
+      <h2>8. Rights and requests</h2>
+      <p><strong>If you bought from a store that uses BillBoost</strong>, your tax details are on your order: ask the store to access, correct or delete them. You can also write to us.</p>
+      <p><strong>If you run a store</strong>, you can ask us to access, correct or delete your data, receive a copy, or object to its use.</p>
+      <p>In both cases write to <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>. We answer within 30 days. You can also complain to the data protection authority in your country.</p>
+      <h2>9. Changes to this policy</h2>
+      <p>If we change this policy, we will publish the new version on this page and update the date. If the change affects what data we process or what we use it for, we will notify stores before it takes effect.</p>
+      <p><strong>Last updated:</strong> {updatedAt}.</p>
+    </div>
+  </section>
+</BaseLayout>
