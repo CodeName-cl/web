@@ -1,0 +1,92 @@
+---
+// Linked from BillBoost's Shopify App Store listing: do not move or rename it
+// without updating the listing. Keep it in step with en/billboost/privacy.astro.
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const updatedAt = "22 de diciembre de 2026";
+---
+
+<BaseLayout
+  title="Política de privacidad de BillBoost | Codename"
+  lang="es"
+  description="Qué datos trata BillBoost Boleta o Factura, la app de Codename para Shopify que pide los datos de boleta o factura en la compra, para qué los usa y cuánto tiempo los guarda."
+  canonicalUrl="https://codename.cl/billboost/privacidad"
+  alternateEs="https://codename.cl/billboost/privacidad"
+  alternateEn="https://codename.cl/en/billboost/privacy"
+  langRedirect={false}
+>
+  <section id="breadcrumb">
+    <nav aria-label="breadcrumb">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        <li>Política de privacidad de BillBoost</li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="article" class="article-container">
+    <div class="article-content">
+      <h1>Política de privacidad de BillBoost</h1>
+      <p><a href="/en/billboost/privacy/" hreflang="en" lang="en">Read this policy in English</a></p>
+      <p>BillBoost Boleta o Factura es una app para Shopify que permite al comprador elegir boleta o factura e ingresar sus datos tributarios en el carrito o en el checkout, en tiendas de Chile, Perú y México. BillBoost no emite documentos tributarios: guarda los datos en el pedido para que la tienda los emita. Esta política explica qué datos trata, para qué los usa, con quién los comparte y cuánto tiempo los guarda.</p>
+      <h2>1. Responsable</h2>
+      <p>BillBoost es un producto de Code Name Tec. SpA (Codename), RUT 77.568.014-8, con domicilio en Santa Laura, parcela 29, lote C, Futrono, Chile. Para cualquier consulta escríbenos a <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>.</p>
+      <p>Tratamos los datos de los compradores por encargo de la tienda que instaló BillBoost, que es la responsable de ellos. De los datos de la propia tienda, el responsable es Codename.</p>
+      <h2>2. Datos de los compradores</h2>
+      <p>Según el país y lo que configure la tienda, el comprador puede ingresar:</p>
+      <ul>
+        <li>El tipo de documento: boleta o factura.</li>
+        <li>Su identificador tributario: RUT (Chile), RUC (Perú) o RFC (México).</li>
+        <li>La razón social, el giro o el régimen fiscal, y el uso del comprobante (México).</li>
+        <li>La dirección fiscal: calle, número, comuna, distrito o colonia, municipio, región o estado y código postal.</li>
+      </ul>
+      <p>Estos datos se guardan como atributos del carrito y del pedido <strong>en Shopify</strong>, donde la tienda los ve para emitir el documento. No los guardamos en nuestra base de datos.</p>
+      <p>Además, para cumplir funciones que activa la tienda:</p>
+      <ul>
+        <li><strong>Clientes empresa (B2B)</strong>: si el comprador inició sesión como cliente de una empresa, consultamos a Shopify el nombre de esa empresa para completar la razón social.</li>
+        <li><strong>Pedidos nuevos</strong>: Shopify nos avisa de cada pedido para que podamos agregarle una etiqueta cuando su total supera el monto que la tienda definió. De ese aviso usamos el identificador y el total del pedido.</li>
+        <li><strong>Autocompletar la dirección</strong>: si la tienda lo activa con su propia clave de Google, lo que el comprador escribe en la dirección se envía desde su navegador a Google Maps para sugerir direcciones. Ese envío se rige por la política de privacidad de Google.</li>
+      </ul>
+      <p>No recibimos datos de pago.</p>
+      <h2>3. Datos de la tienda</h2>
+      <ul>
+        <li>El dominio de la tienda y las credenciales que Shopify entrega a la app para funcionar en ella.</li>
+        <li>La configuración de BillBoost en el carrito y el checkout.</li>
+        <li>El plan contratado. Los cobros los hace Shopify: no vemos los datos de la tarjeta.</li>
+        <li>Si alguien de la tienda nos escribe por el chat de soporte de la app, la conversación y los datos de contacto que nos entregue.</li>
+      </ul>
+      <h2>4. Para qué usamos los datos</h2>
+      <ul>
+        <li>Mostrar los campos de boleta o factura y validar su formato.</li>
+        <li>Guardar los datos tributarios en el pedido para que la tienda emita el documento.</li>
+        <li>Agregar a los pedidos las etiquetas que configuró la tienda.</li>
+        <li>Detectar fallas y dar soporte.</li>
+      </ul>
+      <p>No vendemos los datos, no los usamos para publicidad y no escribimos a los compradores.</p>
+      <h2>5. Con quién los compartimos</h2>
+      <p>Usamos estos proveedores, y cada uno recibe solo lo necesario:</p>
+      <ul>
+        <li><strong>Shopify</strong>: la plataforma donde funcionan la app, el carrito y el checkout, y donde quedan guardados los datos tributarios.</li>
+        <li><strong>Google Cloud</strong>: aloja nuestros servidores, la base de datos y los registros.</li>
+        <li><strong>Google Maps</strong>: solo si la tienda activa el autocompletado de direcciones con su clave.</li>
+        <li><strong>Discord</strong>: lo usamos para avisos internos sobre las tiendas, como su dominio. No recibe datos de los compradores.</li>
+      </ul>
+      <p>También podemos entregar datos si una ley o una autoridad competente lo exige.</p>
+      <h2>6. Dónde se guardan</h2>
+      <p>Los datos tributarios quedan en Shopify. Lo que tratamos nosotros se guarda en Google Cloud, en Estados Unidos. Esto implica una transferencia internacional desde el país del comprador y de la tienda. Los datos viajan siempre cifrados (HTTPS).</p>
+      <h2>7. Cuánto tiempo los guardamos</h2>
+      <ul>
+        <li><strong>Datos tributarios del comprador</strong>: no los guardamos. Quedan en el pedido, en Shopify, mientras la tienda lo conserve.</li>
+        <li><strong>Registros técnicos</strong>: 30 días. Incluyen el identificador y el total de los pedidos procesados y, en el caso de clientes empresa, el nombre de la empresa consultada.</li>
+        <li><strong>Configuración y credenciales de la tienda</strong>: mientras usa BillBoost y después, hasta que pida borrarlas.</li>
+      </ul>
+      <h2>8. Derechos y solicitudes</h2>
+      <p><strong>Si compraste en una tienda que usa BillBoost</strong>, tus datos tributarios están en tu pedido: pídele a la tienda acceder a ellos, corregirlos o borrarlos. También puedes escribirnos.</p>
+      <p><strong>Si tienes una tienda</strong>, puedes pedirnos acceder a tus datos, corregirlos, borrarlos, recibir una copia u oponerte a su uso.</p>
+      <p>En ambos casos escribe a <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>. Respondemos dentro de 30 días. También puedes reclamar ante la autoridad de protección de datos de tu país.</p>
+      <h2>9. Cambios a esta política</h2>
+      <p>Si cambiamos esta política, publicaremos la versión nueva en esta página y actualizaremos la fecha. Si el cambio afecta qué datos tratamos o para qué los usamos, avisaremos a las tiendas antes de que entre en vigencia.</p>
+      <p><strong>Última actualización:</strong> {updatedAt}.</p>
+    </div>
+  </section>
+</BaseLayout>
