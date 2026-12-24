@@ -11,8 +11,9 @@
 export const campaign = {
   /** Google Tag Manager del sitio (mismo contenedor que codename.cl). */
   gtmId: "GTM-5CWP9SPQ",
-  /** TODO: ID del píxel de Meta. Vacío = no se carga el píxel. */
-  metaPixelId: "",
+  /** Píxel de Meta (Administrador de eventos). Vacío = no se carga el píxel.
+   *  Los eventos (Lead, Schedule, Contact) los envía landingTrack: no duplicarlos en GTM. */
+  metaPixelId: "1459163856403450",
   /** Microsoft Clarity (grabaciones de sesión y mapas de calor). Vacío = sin Clarity. */
   clarityId: "zioogkx40d",
   /**
