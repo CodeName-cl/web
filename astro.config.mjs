@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import htmlAliases from "./src/integrations/html-aliases.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { hreflangLinks, withSlash } from "./src/utils/seo.mjs";
@@ -23,6 +24,7 @@ export default defineConfig({
   site: "https://codename.cl",
   trailingSlash: "never",
   integrations: [
+    htmlAliases(),
     sitemap({
       // /product-sentinel/* solo redirige a productsentinel.com: no van al sitemap.
       filter: (page) => !page.includes("/product-sentinel/"),
