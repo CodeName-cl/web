@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import htmlAliases from "./src/integrations/html-aliases.mjs";
+import rehypeBlogLinks from "./src/utils/rehype-blog-links.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { hreflangLinks, withSlash } from "./src/utils/seo.mjs";
@@ -23,6 +24,9 @@ function builtPageLinks(url) {
 export default defineConfig({
   site: "https://codename.cl",
   trailingSlash: "never",
+  markdown: {
+    rehypePlugins: [rehypeBlogLinks],
+  },
   integrations: [
     htmlAliases(),
     sitemap({
