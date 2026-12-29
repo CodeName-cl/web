@@ -2,7 +2,7 @@
 // English version of radar/privacidad.astro. Keep both in step.
 import BaseLayout from "@layouts/BaseLayout.astro";
 
-const updatedAt = "December 17, 2026";
+const updatedAt = "December 29, 2026";
 ---
 
 <BaseLayout
@@ -29,8 +29,8 @@ const updatedAt = "December 17, 2026";
       <p><a href="/radar/privacidad/" hreflang="es" lang="es">Leer esta política en español</a></p>
       <p>
         Radar de noticias (radar.codename.cl) finds news for a business, proposes the relevant ones and helps
-        its team write and publish posts on LinkedIn and Instagram. This policy explains what data it
-        processes, why, who it is shared with, how long it is kept and how to delete it.
+        its team write and publish posts on LinkedIn and Instagram and entries on its blog. This policy
+        explains what data it processes, why, who it is shared with, how long it is kept and how to delete it.
       </p>
 
       <h2>1. Who we are</h2>
@@ -44,8 +44,22 @@ const updatedAt = "December 17, 2026";
       <p>
         You sign in to Radar with the Codename login (accounts.codename.cl), described in the
         <a href="/privacidad/">Codename login privacy policy</a>. Radar receives your identifier, email, name
-        and, if you have one, your photo. It also stores the companies you belong to and your role in each.
+        and, if you have one, your photo. It also stores the companies you create or belong to and your role in
+        each.
       </p>
+      <p>If you use them, Radar also stores:</p>
+      <ul>
+        <li>
+          Your Anthropic API key, encrypted (AES-256-GCM). It is never shown back and you can delete it at any
+          time in My profile (Mi perfil).
+        </li>
+        <li>
+          The access tokens that connect Claude or another client to Radar (MCP) and the ones that connect Claude
+          Code on your computer. Only the hash of each one is stored, not the token, which is shown once. You
+          revoke them in My profile. Whoever has an access token for Claude (MCP) acts on your behalf and with
+          your permissions, and the client you connect receives the Radar data you ask it for.
+        </li>
+      </ul>
 
       <h2>3. Facebook and Instagram data</h2>
       <p>
@@ -63,8 +77,8 @@ const updatedAt = "December 17, 2026";
       </ul>
       <p>
         Radar does not read your followers, messages, comments, other Pages' content or other users' data,
-        and it does not store your Facebook profile. Radar publishes only when a person clicks Publish, or at
-        the time a person scheduled.
+        and it does not store your Facebook profile. Radar publishes only when a person clicks Publish, at
+        the time a person scheduled, or when a client that person connected with their access token confirms it.
       </p>
 
       <h2>4. LinkedIn data</h2>
@@ -79,36 +93,86 @@ const updatedAt = "December 17, 2026";
         The news Radar finds, the texts it writes, the images and videos your team makes and the company's
         brand assets. They belong to the company that uses Radar.
       </p>
+      <p>
+        If the company adds a Google Drive folder shared by link as a source, Radar reads the documents in the
+        subfolders it chooses and, if it says so, the loose PDFs. It stores their title, link and text. It only
+        reads: it does not change or delete anything in Drive, and it does not access other folders or your
+        Google account.
+      </p>
 
       <h2>6. How we use the data</h2>
       <p>
         Only to provide Radar: sign you in, show you news, write drafts, publish what you choose and show the
         results of what was published. We do not sell data and we do not use it for advertising.
       </p>
+      <p>
+        We also use your email address to send you a welcome email when you create a company, and notices about
+        posts waiting for an action, scheduled posts that were not published and promotions that end. You can
+        turn the notices off in My profile → Notices (Mi perfil → Avisos).
+      </p>
 
-      <h2>7. Who we share it with</h2>
+      <h2>7. AI and where the content goes</h2>
+      <p>
+        Radar uses Claude, Anthropic's AI, to choose news and write drafts. It receives the news and documents
+        from the sources, the company's settings, and the texts and instructions your team writes. It never
+        receives Facebook, Instagram or LinkedIn data or tokens. There are three ways to use it:
+      </p>
+      <ul>
+        <li>
+          <strong>Codename's AI.</strong> The content is processed on Codename's machines and sent to Anthropic
+          with Codename's account.
+        </li>
+        <li>
+          <strong>Your own API key.</strong> Radar sends the content to Anthropic with your account. The terms
+          you have with Anthropic apply, and Anthropic bills you for the usage.
+        </li>
+        <li>
+          <strong>Claude Code on your computer.</strong> Your computer receives the content from Radar and
+          processes it with your Claude Code, which sends it to Anthropic with your account. An admin can also
+          connect a computer for the whole company; in that case, that computer's Claude account is used.
+        </li>
+      </ul>
+
+      <h2>8. Who we share it with</h2>
       <ul>
         <li>Google Cloud, which hosts Radar and its data.</li>
         <li>
-          Anthropic (Claude), which writes drafts from the news. It receives the news and the company's
-          settings, never Facebook, Instagram or LinkedIn data or tokens.
+          Anthropic (Claude), which chooses news and writes the drafts. It receives what section 7 explains,
+          depending on the AI option you use.
+        </li>
+        <li>
+          Pexels, which provides the suggested photos. From Radar it receives only the search words. The photos
+          load in your browser directly from Pexels, which therefore receives your IP address, like any site you
+          visit.
+        </li>
+        <li>
+          Google Drive, only if the company adds a folder as a source. Radar requests the documents in that
+          folder and does not send it any content or data about you.
         </li>
         <li>Resend, which sends Radar's emails. It receives your email address and the message.</li>
         <li>Meta and LinkedIn, which receive what you choose to publish.</li>
+        <li>
+          The company's blog, if an admin sets up a webhook. When someone publishes or schedules an entry, Radar
+          sends it to the URL that admin set, with the company's name, the text, the cover image, the tags and
+          the sources. What happens next depends on whoever manages that address.
+        </li>
       </ul>
 
-      <h2>8. Where it is stored</h2>
+      <h2>9. Where it is stored</h2>
       <p>
         In Google Cloud, region us-central1, in the United States. This implies an international data
-        transfer outside Chile.
+        transfer outside Chile, as does using the providers in section 8 that operate in other countries.
       </p>
 
-      <h2>9. How long we keep it and how to delete it</h2>
+      <h2>10. How long we keep it and how to delete it</h2>
       <ul>
         <li>
           Access tokens and connected accounts are kept while the network is connected. You can disconnect
           Instagram or LinkedIn at any time in Radar, which deletes them at once. You can also remove Radar
           from your Facebook settings (Settings &amp; privacy → Business integrations).
+        </li>
+        <li>
+          Your API key is kept until you delete it, and access tokens stop working as soon as you revoke them.
         </li>
         <li>
           Records of published posts and their metrics are kept while the company uses Radar, as its
@@ -122,20 +186,21 @@ const updatedAt = "December 17, 2026";
         in Radar with the subject “Delete my Radar data”. We delete it within 30 days and confirm by email.
       </p>
 
-      <h2>10. Security</h2>
+      <h2>11. Security</h2>
       <p>
-        All traffic uses HTTPS, tokens are encrypted at rest and access to production data is limited to
+        All traffic uses HTTPS. Network tokens and API keys are encrypted at rest; only the hash of Radar access
+        tokens is stored. Access to production data is limited to
         Codename's technical team.
       </p>
 
-      <h2>11. Your rights</h2>
+      <h2>12. Your rights</h2>
       <p>
         You can exercise your rights of access, rectification, deletion and objection under Chilean Law
         19.628 and its reform, Law 21.719, by writing to
         <a href="mailto:soporte@codename.cl">soporte@codename.cl</a>.
       </p>
 
-      <h2>12. Changes to this policy</h2>
+      <h2>13. Changes to this policy</h2>
       <p>
         If we change this policy, we will publish the new version on this page and update the date below. If
         the change affects what data we process or why, we will notify you by email before it takes effect.
