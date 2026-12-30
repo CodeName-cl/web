@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: deploy
@@ -73,8 +74,27 @@ jobs:
             git commit -m "build: static site from dev@${DEV_SHA}"
             git push -f origin "$BRANCH_NAME"
             echo "NO_CHANGES=false" >> $GITHUB_ENV
+            echo "BRANCH_NAME=$BRANCH_NAME" >> $GITHUB_ENV
+            echo "DEV_SHA=$DEV_SHA" >> $GITHUB_ENV
           fi
 
-      - name: Summary
+      # Needs "Allow GitHub Actions to create and approve pull requests" enabled in
+      # Settings > Actions > General (repo and organization).
+      - name: Open release PR
         if: env.NO_CHANGES != 'true'
-        run: echo "Pushed release branch — ready to merge into master."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          OPEN_PR=$(gh pr list --base master --head "$BRANCH_NAME" --state open --json url --jq '.[0].url // empty')
+          if [ -n "$OPEN_PR" ]; then
+            echo "Release PR already open, updated by the push: $OPEN_PR"
+            exit 0
+          fi
+
+          if ! gh pr create --base master --head "$BRANCH_NAME" \
+            --title "release: static site from dev@${DEV_SHA}" \
+            --body "Static build of dev@${DEV_SHA}. Merging it publishes codename.cl."; then
+            echo "::error::$BRANCH_NAME was pushed, but its PR could not be opened. Check that GitHub Actions is allowed to create pull requests (Settings > Actions > General), or open it by hand."
+            exit 1
+          fi
