@@ -576,6 +576,17 @@ const desc = description || t("meta.description");
     top: 0;
   }
 
+  /* Utility: text for screen readers only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   /* Utility: hide companion */
   #shadow-host-companion {
     display: none;
@@ -637,6 +648,27 @@ const desc = description || t("meta.description");
   }
   .article-content h3 {
     font-size: 1.25rem;
+  }
+  /* Links in the body of blog articles (docs and legal pages keep their own) */
+  .article-content.blog-body a {
+    color: var(--primary-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .article-content.blog-body a:hover {
+    text-decoration-thickness: 2px;
+  }
+  /* The word joiner (2060) keeps the arrow on the line of the last word, and
+     FE0E keeps it from turning into an emoji. */
+  .article-content.blog-body a[target="_blank"]::after {
+    content: "\2060\2197\FE0E";
+    /* Same arrow with empty alt text: the link already has a hidden hint. */
+    content: "\2060\2197\FE0E" / "";
+    margin-left: 0.15em;
+    font-size: 0.85em;
+    white-space: nowrap;
   }
   .article-sidebar {
     order: 1;
